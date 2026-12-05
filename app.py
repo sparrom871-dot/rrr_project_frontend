@@ -7,9 +7,7 @@ import requests
 import streamlit as st
 
 # 後端 API 位址
-BACKEND_URL = os.getenv(
-    "BACKEND_URL", "http://127.0.0.1:8000"
-)
+BACKEND_URL = os.getenv("BACKEND_URL")
 
 # 網頁設定
 st.set_page_config(
@@ -17,8 +15,20 @@ st.set_page_config(
     layout="wide",
 )
 
+# 檢查環境變數
+if not BACKEND_URL:
+    st.error("尚未設定 BACKEND_URL 環境變數")
+    st.stop()
+
 st.title("台灣產業營業額分析")
 st.write("批發、零售及餐飲業統計 Dashboard")
+
+# 說明輸入資料及分析結果
+st.info(
+    "請上傳經濟部批發、零售及餐飲業營業額 CSV 資料。"
+    "系統提供敘述統計、營業額時間趨勢及各行業營業額比較，"
+    "協助使用者了解產業發展情形。"
+)
 
 # 更換檔案時清除舊結果
 def clear_result():
